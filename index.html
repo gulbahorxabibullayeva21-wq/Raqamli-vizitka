@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raqamli Vizitka | Veb tizimlari</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <span class="badge">Veb tizimlari • Raqamli vizitka</span>
+      <div class="header-btns">
+        <button type="button" id="btnEdit" class="btn btn-light">Tahrirlash</button>
+        <button type="button" id="btnTheme" class="btn btn-light">Qorong'i rejim</button>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="banner"></div>
+
+      <div class="profile">
+        <div class="avatar-box">
+          <div id="avatarText" class="avatar">XG</div>
+          <img id="avatarPhoto" class="avatar-photo hide" alt="Profil rasmi" />
+        </div>
+        <div class="profile-text">
+          <h1 id="viewName">Xabibullayeva Gulbahor</h1>
+          <p id="viewRole" class="role">Muhandis-pedagog • Kompyuter grafikasi fani o'qituvchisi</p>
+          <p id="viewCity" class="city">Andijon viloyati, Xonobod shahri</p>
+        </div>
+      </div>
+
+      <p id="viewBio" class="bio">
+        Veb-texnologiyalar, kompyuter grafikasi, 3D modellashtirish va ta'limda raqamli yechimlar bilan shug'ullanaman.
+      </p>
+
+      <div class="links-row">
+        <a id="linkTg" href="https://t.me" target="_blank" rel="noopener" class="pill-link">Telegram</a>
+        <a id="linkGh" href="https://github.com" target="_blank" rel="noopener" class="pill-link">GitHub</a>
+        <button type="button" id="btnShare" class="pill-link pill-btn">Ulashish</button>
+      </div>
+
+      <section class="block">
+        <h2>Ko'nikmalar</h2>
+        <div id="skillsWrap" class="skills">
+          <span class="skill">HTML5 &amp; CSS3</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">3D Modellashtirish</span>
+          <span class="skill">Kompyuter Grafikasi</span>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Loyihalar</h2>
+        <div class="projects">
+          <div class="project">
+            <h3>Raqamli Vizitka</h3>
+            <p>Veb tizimlari fani uchun interaktiv shaxsiy vizitka sahifasi.</p>
+          </div>
+          <div class="project">
+            <h3>3D O'quv Modellar</h3>
+            <p>Dars va amaliy mashg'ulotlar uchun 3D modellar va vizual materiallar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Aloqa</h2>
+        <div class="contacts">
+          <div class="contact-row">
+            <span>Telefon:</span>
+            <strong id="viewPhone">+998 91 171 14 07</strong>
+            <button type="button" class="copy-btn" data-target="viewPhone">Nusxalash</button>
+          </div>
+          <div class="contact-row">
+            <span>Email:</span>
+            <strong id="viewEmail">gulbahorxabibullayeva21@gmail.com</strong>
+            <button type="button" class="copy-btn" data-target="viewEmail">Nusxalash</button>
+          </div>
+          <div class="contact-row">
+            <span>Havola:</span>
+            <strong id="viewLink">t.me/veb_vizitka_demo</strong>
+            <button type="button" class="copy-btn" data-target="viewLink">Nusxalash</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="btnVcf" class="btn btn-primary">Kontakt (.vcf) yuklash</button>
+        <button type="button" id="btnQr" class="btn btn-green">QR-kodni ko'rsatish</button>
+      </div>
+
+      <div id="qrArea" class="qr-area hide">
+        <canvas id="qrCanvas" width="180" height="180"></canvas>
+        <p id="qrSummary" class="qr-note"></p>
+      </div>
+    </main>
+
+    <section id="editBox" class="edit-box hide">
+      <h2>Ma'lumotlarni tahrirlash</h2>
+      <form id="editForm">
+        <div class="grid-2">
+          <label>
+            Ism-sharif
+            <input type="text" id="inName" required />
+          </label>
+          <label>
+            Mutaxassislik
+            <input type="text" id="inRole" required />
+          </label>
+          <label>
+            Manzil
+            <input type="text" id="inCity" required />
+          </label>
+          <label>
+            Telefon
+            <input type="text" id="inPhone" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="inEmail" required />
+          </label>
+          <label>
+            Telegram / Sayt
+            <input type="text" id="inLink" required />
+          </label>
+          <label>
+            GitHub havolasi
+            <input type="text" id="inGithub" />
+          </label>
+          <label>
+            Profil rasmi
+            <input type="file" id="inPhoto" accept="image/*" />
+          </label>
+        </div>
+
+        <label class="mt-10">
+          Qisqacha ma'lumot
+          <textarea id="inBio" rows="3" required></textarea>
+        </label>
+
+        <label class="mt-10">
+          Ko'nikmalar (vergul bilan)
+          <input type="text" id="inSkills" required />
+        </label>
+
+        <div class="actions mt-14">
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+          <button type="button" id="btnRemovePhoto" class="btn btn-light">Rasmni o'chirish</button>
+          <button type="button" id="btnReset" class="btn btn-light">Asliga qaytarish</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      Veb tizimlari fani • Raqamli vizitka loyihasi
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hide"></div>
+  <script src="script.js"></script>
+</body>
+</html>
